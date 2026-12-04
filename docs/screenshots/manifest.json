@@ -1,0 +1,380 @@
+[
+  {
+    "file": "01-sign-in.png",
+    "screen": "Sign in",
+    "state": "Default",
+    "url": "/login"
+  },
+  {
+    "file": "02-overview.png",
+    "screen": "Overview",
+    "state": "Closed / default",
+    "url": "/"
+  },
+  {
+    "file": "02-overview-full-page.png",
+    "screen": "Overview",
+    "state": "Full page",
+    "url": "/"
+  },
+  {
+    "file": "02-overview-site-dropdown-open.png",
+    "screen": "Overview",
+    "state": "Dropdown open",
+    "url": "/"
+  },
+  {
+    "file": "02-overview-account-menu-open.png",
+    "screen": "Overview",
+    "state": "Account menu open",
+    "url": "/"
+  },
+  {
+    "file": "02-overview-monthly-table.png",
+    "screen": "Overview",
+    "state": "Chart data table",
+    "url": "/"
+  },
+  {
+    "file": "03-ledger.png",
+    "screen": "Ledger",
+    "state": "Closed / default",
+    "url": "/ledger"
+  },
+  {
+    "file": "03-ledger-type-dropdown-open.png",
+    "screen": "Ledger",
+    "state": "Dropdown open",
+    "url": "/ledger"
+  },
+  {
+    "file": "03-ledger-detail-open.png",
+    "screen": "Ledger",
+    "state": "Transaction side panel open",
+    "url": "/ledger?txn=251"
+  },
+  {
+    "file": "03-ledger-detail-closed.png",
+    "screen": "Ledger",
+    "state": "Transaction side panel closed",
+    "url": "/ledger?txn=251"
+  },
+  {
+    "file": "04-payment-entry-open.png",
+    "screen": "Entry form",
+    "state": "Payment dialog open",
+    "url": "/ledger?txn=251"
+  },
+  {
+    "file": "04-payment-entry-bottom.png",
+    "screen": "Entry form",
+    "state": "Payment dialog: description and save controls",
+    "url": "/ledger?txn=251"
+  },
+  {
+    "file": "04-entry-site-dropdown-open.png",
+    "screen": "Entry form",
+    "state": "Dropdown open",
+    "url": "/ledger?txn=251"
+  },
+  {
+    "file": "04-entry-new-party-open.png",
+    "screen": "Entry form",
+    "state": "Nested create-party dialog open",
+    "url": "/ledger?txn=251"
+  },
+  {
+    "file": "04-receipt-entry-open.png",
+    "screen": "Entry form",
+    "state": "Receipt mode",
+    "url": "/ledger?txn=251"
+  },
+  {
+    "file": "04-receipt-entry-bottom.png",
+    "screen": "Entry form",
+    "state": "Receipt dialog: description and save controls",
+    "url": "/ledger?txn=251"
+  },
+  {
+    "file": "04-transfer-entry-open.png",
+    "screen": "Entry form",
+    "state": "Transfer mode",
+    "url": "/ledger?txn=251"
+  },
+  {
+    "file": "04-entry-closed.png",
+    "screen": "Entry form",
+    "state": "Entry dialog closed",
+    "url": "/ledger?txn=251"
+  },
+  {
+    "file": "05-sites.png",
+    "screen": "Sites",
+    "state": "List",
+    "url": "/sites"
+  },
+  {
+    "file": "05-site-cost.png",
+    "screen": "Site cost",
+    "state": "Default",
+    "url": "/sites/2"
+  },
+  {
+    "file": "05-site-exposure-open.png",
+    "screen": "Site cost",
+    "state": "Exposure breakdown open",
+    "url": "/sites/2"
+  },
+  {
+    "file": "05-site-exposure-closed.png",
+    "screen": "Site cost",
+    "state": "Exposure breakdown closed",
+    "url": "/sites/2"
+  },
+  {
+    "file": "06-vendors.png",
+    "screen": "Vendors",
+    "state": "List",
+    "url": "/vendors"
+  },
+  {
+    "file": "06-vendors-site-dropdown-open.png",
+    "screen": "Vendors",
+    "state": "Dropdown open",
+    "url": "/vendors"
+  },
+  {
+    "file": "06-vendor-statement.png",
+    "screen": "Vendor statement",
+    "state": "Obligations and linked payments",
+    "url": "/vendors/1"
+  },
+  {
+    "file": "07-bills-agreements.png",
+    "screen": "Bills and agreements",
+    "state": "Closed / default",
+    "url": "/obligations"
+  },
+  {
+    "file": "07-bill-editor-open.png",
+    "screen": "Bills and agreements",
+    "state": "Add dialog open",
+    "url": "/obligations"
+  },
+  {
+    "file": "07-bill-kind-dropdown-open.png",
+    "screen": "Bills and agreements",
+    "state": "Dropdown open",
+    "url": "/obligations"
+  },
+  {
+    "file": "07-bill-link-dialog-open.png",
+    "screen": "Bills and agreements",
+    "state": "Link payments dialog open",
+    "url": "/obligations"
+  },
+  {
+    "file": "07-bill-void-dialog-open.png",
+    "screen": "Bills and agreements",
+    "state": "Void reason dialog open",
+    "url": "/obligations"
+  },
+  {
+    "file": "08-imports.png",
+    "screen": "Excel imports",
+    "state": "Closed / default",
+    "url": "/imports"
+  },
+  {
+    "file": "08-import-preview.png",
+    "screen": "Excel imports",
+    "state": "Preview with ready, decision and error rows",
+    "url": "/imports"
+  },
+  {
+    "file": "08-import-filter-dropdown-open.png",
+    "screen": "Excel imports",
+    "state": "Dropdown open",
+    "url": "/imports"
+  },
+  {
+    "file": "08-import-party-decision-open.png",
+    "screen": "Excel imports",
+    "state": "Party decision dialog open",
+    "url": "/imports"
+  },
+  {
+    "file": "09-ca-exports.png",
+    "screen": "CA exports",
+    "state": "Closed / default",
+    "url": "/exports"
+  },
+  {
+    "file": "09-ca-export-create-open.png",
+    "screen": "CA exports",
+    "state": "Create batch dialog and totals preview",
+    "url": "/exports"
+  },
+  {
+    "file": "09-ca-export-site-dropdown-open.png",
+    "screen": "CA exports",
+    "state": "Dropdown open",
+    "url": "/exports"
+  },
+  {
+    "file": "09-ca-export-details-open.png",
+    "screen": "CA exports",
+    "state": "Frozen batch checksum details",
+    "url": "/exports"
+  },
+  {
+    "file": "09-ca-export-confirm-open.png",
+    "screen": "CA exports",
+    "state": "CA confirmation dialog open",
+    "url": "/exports"
+  },
+  {
+    "file": "09-ca-export-void-open.png",
+    "screen": "CA exports",
+    "state": "Void open batch dialog",
+    "url": "/exports"
+  },
+  {
+    "file": "10-accounts.png",
+    "screen": "Accounts",
+    "state": "Closed / default",
+    "url": "/accounts"
+  },
+  {
+    "file": "10-account-balance-open.png",
+    "screen": "Accounts",
+    "state": "Opening balance and movements breakdown",
+    "url": "/accounts"
+  },
+  {
+    "file": "11-data-quality.png",
+    "screen": "Data quality",
+    "state": "Closed / default",
+    "url": "/quality"
+  },
+  {
+    "file": "11-data-quality-filter-open.png",
+    "screen": "Data quality",
+    "state": "Dropdown open",
+    "url": "/quality"
+  },
+  {
+    "file": "12-settings-sites.png",
+    "screen": "Settings: Sites",
+    "state": "Closed / default",
+    "url": "/settings?tab=sites"
+  },
+  {
+    "file": "12-settings-sites-dialog-open.png",
+    "screen": "Settings: Sites",
+    "state": "Add dialog open",
+    "url": "/settings?tab=sites"
+  },
+  {
+    "file": "12-settings-site-type-dropdown-open.png",
+    "screen": "Settings: Sites",
+    "state": "Dropdown open",
+    "url": "/settings?tab=sites"
+  },
+  {
+    "file": "12-settings-parties.png",
+    "screen": "Settings: Parties",
+    "state": "Closed / default",
+    "url": "/settings?tab=parties"
+  },
+  {
+    "file": "12-settings-parties-dialog-open.png",
+    "screen": "Settings: Parties",
+    "state": "Add dialog open",
+    "url": "/settings?tab=parties"
+  },
+  {
+    "file": "12-settings-party-merge-open.png",
+    "screen": "Settings: Parties",
+    "state": "Merge confirmation open",
+    "url": "/settings?tab=parties"
+  },
+  {
+    "file": "12-settings-party-merge-dropdown-open.png",
+    "screen": "Settings: Parties",
+    "state": "Dropdown open",
+    "url": "/settings?tab=parties"
+  },
+  {
+    "file": "12-settings-costHeads.png",
+    "screen": "Settings: Cost heads",
+    "state": "Closed / default",
+    "url": "/settings?tab=costHeads"
+  },
+  {
+    "file": "12-settings-costHeads-dialog-open.png",
+    "screen": "Settings: Cost heads",
+    "state": "Add dialog open",
+    "url": "/settings?tab=costHeads"
+  },
+  {
+    "file": "12-settings-accounts.png",
+    "screen": "Settings: Accounts",
+    "state": "Closed / default",
+    "url": "/settings?tab=accounts"
+  },
+  {
+    "file": "12-settings-accounts-dialog-open.png",
+    "screen": "Settings: Accounts",
+    "state": "Add dialog open",
+    "url": "/settings?tab=accounts"
+  },
+  {
+    "file": "12-settings-users.png",
+    "screen": "Settings: Users",
+    "state": "Closed / default",
+    "url": "/settings?tab=users"
+  },
+  {
+    "file": "13-audit-history.png",
+    "screen": "Audit history",
+    "state": "Closed / default",
+    "url": "/audit"
+  },
+  {
+    "file": "13-audit-record-filter-open.png",
+    "screen": "Audit history",
+    "state": "Dropdown open",
+    "url": "/audit"
+  },
+  {
+    "file": "14-mobile-overview.png",
+    "screen": "Mobile overview",
+    "state": "Default",
+    "url": "/"
+  },
+  {
+    "file": "14-mobile-navigation-open.png",
+    "screen": "Mobile navigation",
+    "state": "Navigation drawer open",
+    "url": "/"
+  },
+  {
+    "file": "14-mobile-ledger.png",
+    "screen": "Mobile ledger",
+    "state": "Responsive cards",
+    "url": "/ledger"
+  },
+  {
+    "file": "14-mobile-entry-details-open.png",
+    "screen": "Mobile ledger",
+    "state": "Transaction panel open",
+    "url": "/ledger?txn=251"
+  },
+  {
+    "file": "14-mobile-director-overview.png",
+    "screen": "Mobile director",
+    "state": "Read-only role",
+    "url": "/"
+  }
+]

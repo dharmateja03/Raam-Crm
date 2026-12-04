@@ -1,0 +1,105 @@
+---
+title: RAAM Ledger - Phase 1 data relationships
+---
+erDiagram
+  direction LR
+
+  site {
+    serial id PK
+    text code UK
+    text name
+    text type
+    jsonb aliases
+  }
+
+  party {
+    serial id PK
+    text name
+    text name_norm UK
+    text kind
+    jsonb aliases
+  }
+
+  cost_head {
+    serial id PK
+    text code UK
+    text name
+    text group_name
+  }
+
+  account {
+    serial id PK
+    text name UK
+    text type
+    text rera_role
+    bigint opening_balance_paise
+  }
+
+  obligation {
+    serial id PK
+    text kind
+    text reference
+    bigint amount_paise
+    text status
+  }
+
+  txn {
+    serial id PK
+    text kind
+    text txn_date
+    bigint gross_paise
+    bigint tds_paise
+    bigint net_paise
+    text books_status
+  }
+
+  import_run {
+    serial id PK
+    text filename
+    text status
+    jsonb preview
+  }
+
+  ca_batch {
+    serial id PK
+    text batch_no UK
+    text status
+    text file_sha256
+  }
+
+  app_user {
+    serial id PK
+    text username UK
+    text role
+    text auth_id UK "optional"
+  }
+
+  audit_log {
+    serial id PK
+    text entity
+    integer entity_id
+    text action
+    timestamp at
+  }
+
+  app_setting {
+    serial id PK
+    text key UK
+    jsonb value
+  }
+
+  site |o--o{ account : site_id
+  app_user |o--o{ audit_log : user_id
+  site ||--o{ obligation : site_id
+  party ||--o{ obligation : party_id
+  cost_head ||--o{ obligation : cost_head_id
+  import_run |o--o{ obligation : import_id
+  site |o--o{ txn : site_id
+  account ||--o{ txn : account_id
+  account |o--o{ txn : to_account_id
+  party |o--o{ txn : party_id
+  cost_head |o--o{ txn : cost_head_id
+  obligation |o--o{ txn : obligation_id
+  ca_batch |o--o{ txn : batch_id
+  ca_batch |o--o{ txn : reversal_batch_id
+  import_run |o--o{ txn : import_id

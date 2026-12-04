@@ -1,0 +1,26 @@
+{
+  "batches": [
+    {
+      "sha256": "69f6071c0f9c5175d34058b9bddcaa8497f468b44b562025870de65a5c1c4f7e",
+      "status": "CONFIRMED",
+      "batch_no": "CA-2026-001",
+      "row_count": 4,
+      "correction_count": 0
+    },
+    {
+      "sha256": "59dd104c4ec39ac1c799e381435dbdeaf14da247a1f09f767ad5a6739b469a76",
+      "status": "OPEN",
+      "batch_no": "CA-2026-002",
+      "row_count": 1,
+      "correction_count": 1
+    }
+  ],
+  "site_code": "VIDEO-01",
+  "paid_rupees": 60000,
+  "voided_records": 1,
+  "received_rupees": 200000,
+  "agreement_rupees": 100000,
+  "still_owed_rupees": 40000,
+  "browser_reloaded_and_md_signed_in": true,
+  "downloaded_workbook_checksums_verified": true
+}

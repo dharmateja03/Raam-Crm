@@ -1,0 +1,8 @@
+# Documentation media is kept in GitHub and is not needed by the app runtime.
+docs/media/
+docs/screenshots/
+docs/diagrams/
+docs/walkthrough-files/
+test-results/
+playwright-report/
+coverage/

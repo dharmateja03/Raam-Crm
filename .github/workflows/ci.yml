@@ -1,0 +1,68 @@
+name: Application checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: raam
+          POSTGRES_PASSWORD: raam_ci_only
+          POSTGRES_DB: raam
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U raam -d raam"
+          --health-interval 3s
+          --health-timeout 5s
+          --health-retries 15
+    env:
+      DATABASE_URL: postgresql://raam:raam_ci_only@127.0.0.1:5432/raam
+      LEDGER_TEST_DATABASE_URL: postgresql://raam:raam_ci_only@127.0.0.1:5432/raam_ledger_test
+      DEMO_MODE: "true"
+      AUTH_PROVIDER: demo
+      SESSION_SECRET: ci-only-synthetic-session-secret-0000000000000000
+      E2E_BASE_URL: http://127.0.0.1:3000
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 22.x
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Create the isolated ledger test database
+        run: |
+          node --input-type=module <<'JS'
+          import postgres from 'postgres';
+          const sql = postgres(process.env.DATABASE_URL, { max: 1, prepare: false });
+          try {
+            await sql.unsafe('create database raam_ledger_test');
+          } finally {
+            await sql.end();
+          }
+          JS
+      - run: npm test
+      - name: Prepare synthetic browser-test data
+        run: |
+          npx tsx scripts/migrate.ts
+          npx tsx scripts/seed.ts
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e

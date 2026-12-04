@@ -1,0 +1,169 @@
+---
+title: RAAM Ledger - complete foreign-key relationships
+---
+erDiagram
+  direction LR
+
+  site {
+    serial id PK
+    text code UK
+    text name
+    text type
+    text status
+    boolean rera_flag
+    jsonb aliases
+  }
+
+  party {
+    serial id PK
+    text name
+    text name_norm UK
+    text kind
+    jsonb aliases
+    text tally_ledger
+    boolean active
+  }
+
+  cost_head {
+    serial id PK
+    text code UK
+    text name
+    text group_name
+    boolean rera_eligible
+    boolean active
+  }
+
+  account {
+    serial id PK
+    text name UK
+    text type
+    text rera_role
+    integer site_id FK "optional"
+    bigint opening_balance_paise
+    text opening_date
+    boolean active
+  }
+
+  obligation {
+    serial id PK
+    text kind
+    integer site_id FK
+    integer party_id FK
+    integer cost_head_id FK
+    bigint amount_paise
+    text obl_date
+    text reference
+    text status
+    integer import_id FK "optional"
+    text import_sheet
+    integer import_row
+    integer created_by FK
+  }
+
+  txn {
+    serial id PK
+    text kind
+    text txn_date
+    integer site_id FK "optional"
+    integer account_id FK
+    integer to_account_id FK "optional"
+    integer party_id FK "optional"
+    integer cost_head_id FK "optional"
+    bigint gross_paise
+    bigint tds_paise
+    bigint net_paise
+    text cost_nature
+    text receipt_type
+    integer obligation_id FK "optional"
+    integer batch_id FK "optional"
+    integer reversal_batch_id FK "optional"
+    integer import_id FK "optional"
+    integer created_by FK
+    integer updated_by FK
+    integer voided_by FK "optional"
+    text books_status
+    text status
+  }
+
+  import_run {
+    serial id PK
+    text filename
+    text file_sha256
+    text status
+    integer rows_total
+    integer rows_ok
+    integer rows_error
+    jsonb preview
+    integer created_by FK
+  }
+
+  ca_batch {
+    serial id PK
+    text batch_no UK
+    text period_from
+    text period_to
+    integer site_id FK "optional"
+    integer account_id FK "optional"
+    text status
+    text file_sha256
+    text file_base64
+    text storage_path
+    integer row_count
+    integer correction_count
+    bigint gross_paise
+    integer created_by FK
+    integer confirmed_by FK "optional"
+  }
+
+  app_user {
+    serial id PK
+    text auth_id UK "optional"
+    text username UK
+    text display_name
+    text role
+    boolean active
+  }
+
+  audit_log {
+    serial id PK
+    text entity
+    integer entity_id
+    text action
+    text field
+    text old_value
+    text new_value
+    text reason
+    integer user_id FK "optional"
+    timestamp at
+  }
+
+  app_setting {
+    serial id PK
+    text key UK
+    jsonb value
+  }
+
+  site |o--o{ account : site_id
+  app_user |o--o{ audit_log : user_id
+  site |o--o{ ca_batch : site_id
+  account |o--o{ ca_batch : account_id
+  app_user |o--o{ ca_batch : confirmed_by
+  app_user ||--o{ ca_batch : created_by
+  app_user ||--o{ import_run : created_by
+  site ||--o{ obligation : site_id
+  party ||--o{ obligation : party_id
+  cost_head ||--o{ obligation : cost_head_id
+  import_run |o--o{ obligation : import_id
+  app_user ||--o{ obligation : created_by
+  site |o--o{ txn : site_id
+  account ||--o{ txn : account_id
+  account |o--o{ txn : to_account_id
+  party |o--o{ txn : party_id
+  cost_head |o--o{ txn : cost_head_id
+  obligation |o--o{ txn : obligation_id
+  ca_batch |o--o{ txn : batch_id
+  ca_batch |o--o{ txn : reversal_batch_id
+  app_user |o--o{ txn : voided_by
+  import_run |o--o{ txn : import_id
+  app_user ||--o{ txn : created_by
+  app_user ||--o{ txn : updated_by
